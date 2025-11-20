@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Парикмахерская "Beauty Style" - Самара</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 1rem;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            background: #ff5252;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: #333;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin: 1rem 0;
+        }
+
+        /* Masters */
+        .masters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .master-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .master-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .master-info {
+            padding: 1.5rem;
+        }
+
+        /* Online Booking */
+        .booking-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a6fd8;
+        }
+
+        /* Contacts */
+        .contact-info {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Beauty Style</div>
+                <ul class="nav-links">
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#masters">Мастера</a></li>
+                    <li><a href="#booking">Онлайн-запись</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Парикмахерская "Beauty Style"</h1>
+            <p>Создаем ваш идеальный образ с 2015 года</p>
+            <a href="#booking" class="cta-button">Записаться онлайн</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Женская стрижка</h3>
+                    <p>Стрижка с учетом структуры волос и формы лица</p>
+                    <div class="price">1500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Мужская стрижка</h3>
+                    <p>Аккуратная стрижка машинкой и ножницами</p>
+                    <div class="price">800 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Окрашивание</h3>
+                    <p>Стойкое окрашивание премиальными красками</p>
+                    <div class="price">от 2500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Укладка</h3>
+                    <p>Укладка феном и щеткой</p>
+                    <div class="price">700 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Мелирование</h3>
+                    <p>Классическое мелирование на шапочку</p>
+                    <div class="price">3500 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Оформление бороды</h3>
+                    <p>Стрижка и укладка бороды</p>
+                    <div class="price">500 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masters Section -->
+    <section id="masters">
+        <div class="container">
+            <h2 class="section-title">Наши мастера</h2>
+            <div class="masters-grid">
+                <div class="master-card">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Анна Иванова" class="master-photo">
+                    <div class="master-info">
+                        <h3>Анна Иванова</h3>
+                        <p>Женский зал</p>
+                        <p>Стаж: 8 лет</p>
+                    </div>
+                </div>
+                <div class="master-card">
+                    <img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Мария Петрова" class="master-photo">
+                    <div class="master-info">
+                        <h3>Мария Петрова</h3>
+                        <p>Женский зал</p>
+                        <p>Стаж: 6 лет</p>
+                    </div>
+                </div>
+                <div class="master-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Игорь Сидоров" class="master-photo">
+                    <div class="master-info">
+                        <h3>Игорь Сидоров</h3>
+                        <p>Мужской зал</p>
+                        <p>Стаж: 10 лет</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Online Booking -->
+    <section id="booking">
+        <div class="container">
+            <h2 class="section-title">Онлайн-запись</h2>
+            <div class="booking-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Услуга</label>
+                        <select id="service" name="service">
+                            <option value="">Выберите услугу</option>
+                            <option value="women_haircut">Женская стрижка</option>
+                            <option value="men_haircut">Мужская стрижка</option>
+                            <option value="coloring">Окрашивание</option>
+                            <option value="styling">Укладка</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="master">Мастер</label>
+                        <select id="master" name="master">
+                            <option value="">Любой мастер</option>
+                            <option value="anna">Анна Иванова</option>
+                            <option value="maria">Мария Петрова</option>
+                            <option value="igor">Игорь Сидоров</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Желаемая дата</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Дополнительная информация</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contact-info">
+                <p><strong>Адрес:</strong> г. Самара, ул. Ленинградская, 45</p>
+                <p><strong>Телефон:</strong> +7 (846) 123-45-67</p>
+                <p><strong>WhatsApp:</strong> +7 (999) 123-45-67</p>
+                <p><strong>Режим работы:</strong> Ежедневно с 9:00 до 21:00</p>
+            </div>
+            <div class="map-container">
+                <!-- Здесь будет карта -->
+                <iframe
+                    src="https://yandex.ru/map-widget/v1/?um=constructor%3A1a8d8b8b8b8b8b8b8b8b8b8b8b8b8b8b&amp;source=constructor"
+                    width="100%"
+                    height="100%"
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Парикмахерская "Beauty Style". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка формы записи
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                service: document.getElementById('service').value,
+                master: document.getElementById('master').value,
+                date: document.getElementById('date').value,
+                message: document.getElementById('message').value
+            };
+
+            // Здесь можно добавить отправку данных на сервер
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время для подтверждения записи.');
+
+            // Очистка формы
+            this.reset();
+        });
+
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
